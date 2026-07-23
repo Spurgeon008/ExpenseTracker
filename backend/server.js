@@ -4,6 +4,8 @@ import "dotenv/config";
 import { connectDB } from "./config/db.js";
 import userRouter from "./route/userRoute.js";
 import incomeRouter from "./route/incomeRoute.js";
+import expenseRouter from "./route/expenseRoute.js";
+import dashboardRouter from "./route/dashboardRoute.js";
 
 
 const app = express();
@@ -23,6 +25,8 @@ connectDB();
 // Routes
 app.use("/api/user",userRouter)
 app.use("/api/income",incomeRouter)
+app.use("/api/expense",expenseRouter)
+app.use("/api/dashboard",dashboardRouter)
 
 app.get('/',(req,res)=>{
     res.send("API Is Working")
